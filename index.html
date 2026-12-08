@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Робочий кабінет відповідального за цивільний захист — Шосткинський фаховий медичний коледж</title>
+<style>
+:root{
+  --bg:#f4f6fa; --card:#ffffff; --accent:#0b5fa5; --accent2:#0d7ec4;
+  --text:#1c2733; --muted:#5b6b7b; --border:#dde5ee;
+  --ok:#1a7f4b; --warn:#b26a00; --danger:#b3362b;
+  --ok-bg:#e7f5ec; --warn-bg:#fdf3e3; --danger-bg:#fbeae8;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.hero{background:linear-gradient(120deg,#0b5fa5,#0d7ec4 60%,#149dd6);color:#fff;padding:28px 22px 46px}
+.hero-inner{max-width:1180px;margin:0 auto}
+.hero h1{font-size:1.5rem;font-weight:700}
+.hero .sub{margin-top:6px;opacity:.92;font-size:.95rem}
+.hero .person{margin-top:14px;display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:10px 16px;border-radius:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem}
+.person b{font-size:1.02rem}
+.person span{display:block;font-size:.82rem;opacity:.9}
+main{max-width:1180px;margin:-24px auto 40px;padding:0 22px}
+nav.tabs{position:sticky;top:0;z-index:50;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 4px 14px rgba(20,40,70,.08);display:flex;flex-wrap:wrap;overflow:hidden;margin-bottom:20px}
+nav.tabs button{flex:1;min-width:150px;border:0;background:transparent;padding:13px 10px;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:.15s}
+nav.tabs button:hover{background:#f2f7fc;color:var(--accent)}
+nav.tabs button.active{color:var(--accent);border-bottom-color:var(--accent);background:#eef5fb}
+section.view{display:none}
+section.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 2px 8px rgba(20,40,70,.05);padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:1.08rem;color:var(--accent);margin-bottom:12px}
+.card h3{font-size:.98rem;margin:14px 0 8px;color:var(--text)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:0 2px 8px rgba(20,40,70,.05)}
+.stat .num{font-size:1.7rem;font-weight:700}
+.stat .lbl{font-size:.82rem;color:var(--muted)}
+.stat .bar{height:6px;border-radius:4px;background:#e8edf4;margin-top:8px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:4px}
+.s-ok .num{color:var(--ok)} .s-ok .bar i{background:var(--ok)}
+.s-warn .num{color:var(--warn)} .s-warn .bar i{background:var(--warn)}
+.s-dan .num{color:var(--danger)} .s-dan .bar i{background:var(--danger)}
+.s-acc .num{color:var(--accent)} .s-acc .bar i{background:var(--accent2)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:.9rem}
+.toolbar input[type=search]:focus{outline:2px solid #bcd9f0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 13px;font-size:.82rem;cursor:pointer;color:var(--muted);border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button.active{background:var(--accent);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f2f6fb;color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0}
+tr:hover td{background:#f7fafd}
+td.num{color:var(--muted);white-space:nowrap;font-weight:600}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.74rem;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-dan{background:var(--danger-bg);color:var(--danger)}
+.b-mut{background:#eef1f5;color:var(--muted)}
+.b-acc{background:#e5f1fa;color:var(--accent)}
+.setstatus{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.setstatus button{border:0;background:#fff;padding:5px 9px;font-size:.78rem;cursor:pointer;color:var(--muted)}
+.setstatus button:hover{background:#eef5fb}
+.setstatus button.on-ok{background:var(--ok);color:#fff}
+.setstatus button.on-prog{background:var(--warn);color:#fff}
+.setstatus button.on-no{background:#c3ccd6;color:#fff}
+.btn{border:1px solid var(--border);background:#fff;color:var(--accent);padding:8px 15px;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#eef5fb}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#09508d}
+.notice{border-left:4px solid var(--accent);background:#eef5fb;padding:12px 15px;border-radius:0 10px 10px 0;font-size:.9rem;margin-bottom:14px}
+.notice.warn{border-color:var(--warn);background:var(--warn-bg)}
+.notice.dan{border-color:var(--danger);background:var(--danger-bg)}
+.notice.ok{border-color:var(--ok);background:var(--ok-bg)}
+.dl-list{list-style:none}
+.dl-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px dashed var(--border);font-size:.88rem;flex-wrap:wrap}
+.dl-list li:last-child{border-bottom:0}
+.emc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.emc a{display:block;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 8px;text-decoration:none;color:var(--text);box-shadow:0 2px 8px rgba(20,40,70,.05);transition:.15s}
+.emc a:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(20,40,70,.12)}
+.emc .tel{font-size:1.35rem;font-weight:700;color:var(--danger)}
+.emc .nm{font-size:.8rem;color:var(--muted)}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sig .sg{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;background:linear-gradient(180deg,#fff,#f7fafd)}
+.sig .sg b{color:var(--danger);display:block;margin-bottom:5px}
+.sig .sg p{font-size:.85rem;color:var(--muted)}
+.order-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.order-form label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px}
+.order-form input{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:9px;font-size:.9rem}
+.order-form input:focus{outline:2px solid #bcd9f0}
+.ordoc{background:#fffdf5;border:1px solid #eadfc4;border-radius:10px;padding:22px 26px;font-size:.92rem}
+.ordoc .otitle{text-align:center;font-weight:700}
+.ordoc .ocity{text-align:center;font-size:.85rem}
+.ordoc .ot{font-weight:700;margin-top:14px}
+.ordoc p{margin:8px 0;text-align:justify}
+.ordoc .blank{border-bottom:1px solid #333;padding:0 6px;font-weight:600;color:var(--accent)}
+.ordoc .sign-row{display:flex;justify-content:space-between;margin-top:18px;flex-wrap:wrap;gap:10px}
+footer{max-width:1180px;margin:0 auto;padding:0 22px 34px;color:var(--muted);font-size:.82rem;text-align:center}
+@media print{
+  body{background:#fff}
+  header.hero{background:#0b5fa5 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.tabs,.toolbar,.btn,.setstatus,.no-print{display:none !important}
+  section.view{display:block !important;page-break-before:always}
+  .card,.stat{box-shadow:none}
+}
+@media (max-width:640px){.hero h1{font-size:1.15rem}th,td{padding:7px 6px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Робочий кабінет відповідального за цивільний захист</h1>
+    <div class="sub">Комунальний заклад Сумської обласної ради «Шосткинський фаховий медичний коледж»</div>
+    <div class="person">
+      <div class="avatar">АР</div>
+      <div>
+        <b>Анікушин Роман Сергійович</b>
+        <span>відповідальний за цивільний захист · начальник штабу ЦЗ коледжу</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="tabs" id="tabs">
+  <button class="active" data-v="dash">📊 Огляд</button>
+  <button data-v="plan">🗓 План роботи 2026</button>
+  <button data-v="meas">🛡 Основні заходи ЦЗ</button>
+  <button data-v="order">📄 Наказ про організацію ЦЗ</button>
+  <button data-v="ref">☎️ Довідник ЦЗ</button>
+</nav>
+
+<section class="view active" id="v-dash">
+  <div class="grid4" id="dashStats"></div>
+  <div class="card">
+    <h2>Найближчі терміни</h2>
+    <ul class="dl-list" id="dashDeadlines"></ul>
+  </div>
+  <div class="card">
+    <h2>Дії за сигналом «УВАГА ВСІМ»</h2>
+    <div class="notice dan"><b>«УВАГА ВСІМ»</b> — увімкніть ТБ/радіо, прослухайте офіційне повідомлення та дійте за його вказівками.</div>
+    <div id="dashAlarm"></div>
+  </div>
+  <div class="card">
+    <h2>Стан готовності</h2>
+    <ul class="dl-list">
+      <li><span>Чисельність працівників</span><span class="badge b-acc">до 50 осіб — свої формування ЦЗ не створюються</span></li>
+      <li><span>Захисні споруди / укриття</span><span class="badge b-acc">відповідальні: Анікушин Р.С., Мозгова Н.А.</span></li>
+      <li><span>Оповіщення керівництва</span><span class="badge b-acc">директор — Амеліна Марина</span></li>
+      <li><span>Звітність до УОЗ Сумської ОДА</span><span class="badge b-acc">sumyuoz.2vid@gmail.com</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-plan">
+  <div class="card">
+    <h2>План роботи відповідального за цивільний захист на 2026 рік</h2>
+    <div class="toolbar no-print">
+      <input type="search" id="planSearch" placeholder="Пошук за змістом або відповідальним…">
+      <div class="seg" id="planSeg">
+        <button class="active" data-f="all">Усі</button>
+        <button data-f="no">Не розпочато</button>
+        <button data-f="prog">В роботі</button>
+        <button data-f="done">Виконано</button>
+        <button data-f="over">Прострочені</button>
+      </div>
+      <button class="btn" onclick="resetStatuses('p')">Скинути статуси</button>
+    </div>
+    <div style="overflow-x:auto">
+    <table id="planTable">
+      <thead><tr><th>№</th><th>Захід</th><th>Термін</th><th>Відповідальний</th><th>Статус</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-meas">
+  <div class="card">
+    <h2>План основних заходів з питань цивільного захисту на 2026 рік</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">Затверджений наказом про організацію заходів ЦЗ. Позначки виконання зберігаються у вашому браузері.</p>
+    <div class="toolbar no-print">
+      <input type="search" id="measSearch" placeholder="Пошук за змістом…">
+      <div class="seg" id="measSeg">
+        <button class="active" data-f="all">Усі</button>
+        <button data-f="no">Не розпочато</button>
+        <button data-f="prog">В роботі</button>
+        <button data-f="done">Виконано</button>
+        <button data-f="over">Прострочені</button>
+      </div>
+      <button class="btn" onclick="resetStatuses('m')">Скинути статуси</button>
+    </div>
+    <div id="measWrap"></div>
+  </div>
+</section>
+
+<section class="view" id="v-order">
+  <div class="card no-print">
+    <h2>Дані для наказу</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">Заповніть поля — вони автоматично підставляться в текст наказу та збережуться локально.</p>
+    <div class="order-form" id="orderForm"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" onclick="window.print()">🖨 Друк наказу</button>
+      <button class="btn" onclick="resetOrder()">Очистити поля</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ordoc" id="orderDoc"></div>
+  </div>
+</section>
+
+<section class="view" id="v-ref">
+  <div class="card">
+    <h2>Екстрені номери</h2>
+    <div class="emc">
+      <a href="tel:101"><div class="tel">101</div><div class="nm">Пожежна охорона (ДСНС)</div></a>
+      <a href="tel:102"><div class="tel">102</div><div class="nm">Полиція</div></a>
+      <a href="tel:103"><div class="tel">103</div><div class="nm">Швидка медична допомога</div></a>
+      <a href="tel:104"><div class="tel">104</div><div class="nm">Аварійна служба газу</div></a>
+      <a href="tel:112"><div class="tel">112</div><div class="nm">Єдиний номер екстрених служб</div></a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Сигнали оповіщення ЦЗ</h2>
+    <div class="sig">
+      <div class="sg"><b>«УВАГА ВСІМ»</b><p>Сирени та переривчасті гудки. Негайно увімкніть ТБ, радіо, офіційні джерела та прослухайте повідомлення.</p></div>
+      <div class="sg"><b>«Повітряна тривога»</b><p>Укриття у захисних спорудах чи укриттях. У коледжі — за схемами евакуації, відповідальні за укриття: Анікушин Р.С., Мозгова Н.А.</p></div>
+      <div class="sg"><b>«Відбій повітряної тривоги»</b><p>Покидання укриттів після офіційного повідомлення. Перевірка наявності людей, огляд приміщень.</p></div>
+      <div class="sg"><b>«Радіаційна небезпека» / «Хімічна небезпека»</b><p>Герметизація приміщень, йодна профілаксика (за вказівками), респіраторний захист, слухання вказівок ЦЗ.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Відповідальні особи</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>ПІБ</th><th>Роль у системі ЦЗ</th></tr></thead>
+      <tbody>
+        <tr><td>Амеліна Марина</td><td>Директор коледжу — начальник ЦЗ об'єкта, затверджує плани та накази</td></tr>
+        <tr><td><b>Анікушин Роман Сергійович</b></td><td>Відповідальний за цивільний захист, начальник штабу ЦЗ — організація заходів, звітність, взаємодія з УОЗ Сумської ОДА</td></tr>
+        <tr><td>Мозгова Н.А.</td><td>Співвідповідальна за укриття та захисні споруди (зачистка, готовність, облік)</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Нормативна база</h2>
+    <ul class="dl-list">
+      <li><span>Кодекс цивільного захисту України (ст. 19, 20, 26, 32, 33, 63, 130)</span><span class="badge b-acc">закон</span></li>
+      <li><span>Постанова КМУ від 30.10.2013 № 841</span><span class="badge b-acc">ЄДСЦЗ</span></li>
+      <li><span>Наказ МВС від 09.07.2018 № 579</span><span class="badge b-acc">функціональні обов'язки</span></li>
+      <li><span>Наказ МОН від 15.08.2016 № 974</span><span class="badge b-acc">сфера освіти</span></li>
+      <li><span>Наказ МОН від 21.11.2016 № 1400</span><span class="badge b-acc">безпека ЗНЗ/ЗДО</span></li>
+      <li><span>Наказ ДСНС від 12.07.2016 № 335</span><span class="badge b-acc">методрекомендації</span></li>
+      <li><span>Лист МОЗ від 08.04.2022 № 26-04/7951/2-22</span><span class="badge b-acc">заклади охорони здоров'я/медичної освіти</span></li>
+      <li><span>Розпорядження Сумської ОДА від 27.03.2026 № 197-ОД</span><span class="badge b-acc">регіон</span></li>
+      <li><span>Наказ УОЗ Сумської ОДА від 07.04.2026 № 236-ОД</span><span class="badge b-acc">засновник</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Звітність</h2>
+    <div class="notice">Інформація про виконання заходів ЦЗ направляється до Управління освіти і науки Сумської ОДА на адресу <b>sumyuoz.2vid@gmail.com</b> у встановлені терміни (щомісяця, до 25 числа).</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Комунальний заклад Сумської обласної ради «Шосткинський фаховий медичний коледж» · Кабінет відповідального за цивільний захист · 2026
+</footer>
+
+<script>
+var KEY='cz-cabinet-v1';
+var state={statuses:{},order:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){state.statuses=p.statuses||{};state.order=p.order||{};}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+var PLAN=[
+{n:1,t:'Уточнити положення про штаб ЦЗ та функціональні обов\'язки посадових осіб коледжу з питань ЦЗ.',d:'',r:'Анікушин Р.С.',date:'2026-01'},
+{n:2,t:'Переглянути наказ про організацію заходів цивільного захисту, пожежної безпеки та розподіл обов\'язків працівників.',d:'',r:'Анікушин Р.С.',date:'2026-01'},
+{n:3,t:'Актуалізувати план основних заходів з питань ЦЗ на 2026 рік та подати на затвердження директору.',d:'',r:'Анікушин Р.С.',date:'2026-01'},
+{n:4,t:'Провести інструктаж працівників з питань ЦЗ та пожежної безпеки з оформленням журналу.',d:'',r:'Анікушин Р.С.',date:'до 01.02.2026'},
+{n:5,t:'Уточнити схему оповіщення працівників у разі загрози або виникнення надзвичайної ситуації.',d:'',r:'Анікушин Р.С.',date:'2026-02'},
+{n:6,t:'Перевірити наявність і справність первинних засобів пожежогасіння, поновити етикетки/плани евакуації.',d:'',r:'Анікушин Р.С.',date:'2026-02'},
+{n:7,t:'Здійснити перевірку стану захисних споруд (укриттів) та підготувати акти готовності.',d:'',r:'Анікушин Р.С., Мозгова Н.А.',date:'2026-03'},
+{n:8,t:'Провести об\'єктову тренувальну евакуацію працівників та здобувачів освіти за сигналом «Повітряна тривога».',d:'',r:'Анікушин Р.С.',date:'2026-03'},
+{n:9,t:'Організувати ознайомлення працівників із сигналами оповіщення ЦЗ та порядком дій за ними.',d:'',r:'Анікушин Р.С.',date:'2026-04'},
+{n:10,t:'Здійснювати звітування щодо виконання заходів ЦЗ до УОЗ Сумської ОДА (sumyuoz.2vid@gmail.com).',d:'Терміни: до 06.01.2026 / 21.04.2026 / 16.06.2026 та надалі за графіком.',r:'Анікушин Р.С.',date:'до 06.01.2026 / 21.04.2026 / 16.06.2026'},
+{n:11,t:'Взяти участь у семінарах, навчаннях з питань ЦЗ, що проводяться УОЗ Сумської ОДА та ДСНС.',d:'',r:'Анікушин Р.С.',date:'протягом року'},
+{n:12,t:'Актуалізувати схеми евакуації та інформаційні матеріали з ЦЗ у приміщеннях коледжу.',d:'',r:'Анікушин Р.С.',date:'2026-09'},
+{n:13,t:'Провести обстеження укриття, зачистку та підготовку до використання за призначенням.',d:'',r:'Анікушин Р.С., Мозгова Н.А.',date:'2026-09'},
+{n:14,t:'Провести тематичні бесіди/години спілкування зі здобувачами освіти з питань безпеки та ЦЗ.',d:'',r:'Анікушин Р.С., керівники груп',date:'2026-10'},
+{n:15,t:'Здійснити контроль стану пожежної безпеки перед опалювальним сезоном.',d:'',r:'Анікушин Р.С.',date:'2026-10'},
+{n:16,t:'Підбити підсумки роботи за рік, підготувати пропозиції до плану на 2027 рік.',d:'',r:'Анікушин Р.С.',date:'2026-12'},
+{n:17,t:'Уточнити склад штабу ЦЗ та порядок взаємодії з місцевими органами управління ЦЗ.',d:'',r:'Анікушин Р.С., Мозгова Н.А.',date:'2026-12'}
+];
+
+var MEASURES=[
+{sec:'І. Організаційні та звітні заходи',items:[
+ {n:1,t:'Уточнення положення про штаб ЦЗ, функціональних обов\'язків посадових осіб, наказу про організацію ЦЗ.',date:'січень'},
+ {n:2,t:'Актуалізація плану основних заходів ЦЗ на 2026 рік, подання на затвердження директору.',date:'січень'},
+ {n:3,t:'Звітування до УОЗ Сумської ОДА про стан ЦЗ (установлені терміни).',date:'06.01 / 21.04 / 16.06 та ін.'},
+ {n:4,t:'Проведення інструктажів працівників з ЦЗ та пожежної безпеки, ведення журналу.',date:'протягом року'},
+ {n:5,t:'Взаємодія з УОЗ Сумської ОДА, ДСНС, іншими органами управління ЦЗ, участь у семінарах.',date:'протягом року'}
+]},
+{sec:'ІІ. Заходи ЦЗ в умовах воєнного стану та при загрозі НС',items:[
+ {n:'6.1',t:'Підтримання в готовності укриття: зачистка, перевірка обладнання, інженерних систем, готовність до приймання людей.',date:'постійно, акти — березень/вересень'},
+ {n:'6.2',t:'Перевірка схем оповіщення працівників, порядок дій за сигналом «Повітряна тривога».',date:'лютий—березень'},
+ {n:7,t:'Проведення об\'єктової тренувальної евакуації (працівники та здобувачі освіти).',date:'березень'}
+]},
+{sec:'ІІІ. Заходи з удосконалення ЄДСЦЗ',items:[
+ {n:8,t:'Удосконалення схеми оповіщення та зв\'язку з органами управління ЦЗ.',date:'квітень'},
+ {n:9,t:'Актуалізація інформаційних матеріалів, стендів з питань ЦЗ у приміщеннях коледжу.',date:'вересень'},
+ {n:10,t:'Підготовка пропозицій до планів ЦЗ на наступний рік за підсумками року.',date:'грудень'}
+]},
+{sec:'ІV. Заходи з підготовки та визначення стану готовності',items:[
+ {n:12,t:'Перевірка стану пожежної безпеки, первинних засобів пожежогасіння перед опалювальним сезоном.',date:'жовтень'},
+ {n:13,t:'Обстеження укриття, підготовка актів готовності захисних споруд.',date:'вересень'},
+ {n:14,t:'Тематичні бесіди зі здобувачами освіти з питань безпеки життєдіяльності.',date:'жовтень'},
+ {n:15,t:'Підсумки стану ЦЗ у коледжі, звіт на засіданні штабу ЦЗ.',date:'грудень'},
+ {n:16,t:'Наказ про підсумки виконання заходів ЦЗ за 2026 рік.',date:'грудень'}
+]}
+];
+
+var ORD_FIELDS=[
+ {k:'city',l:'Місто (видання наказу)',def:'Шостка'},
+ {k:'date',l:'Дата наказу',def:''},
+ {k:'num',l:'Номер наказу',def:''},
+ {k:'year',l:'Рік плану заходів',def:'2026'},
+ {k:'dir',l:'Директор (ПІБ)',def:'Амеліна Марина'},
+ {k:'dirPost',l:'Посада директора',def:'директор'},
+ {k:'cz',l:'Відповідальний за ЦЗ (ПІБ)',def:'Анікушин Роман Сергійович'},
+ {k:'czPost',l:'Посада відповідального за ЦЗ',def:'начальник штабу ЦЗ'},
+ {k:'shelter',l:'Відповідальний за укриття (ПІБ)',def:'Мозгова Н.А.'},
+ {k:'shelterPost',l:'Посада відповідального за укриття',def:''}
+];
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function isOverdue(item,pfx){
+  if(state.statuses[pfx+'-'+item.n]==='done')return false;
+  var t=(item.date||'').toLowerCase();
+  if(!t||t.indexOf('протягом')>=0||t.indexOf('постійно')>=0||t.indexOf('та ін')>=0)return false;
+  var m=t.match(/(\d{2})\.(\d{2})\.(\d{4})/);
+  if(m){var d=new Date(+m[3],+m[2]-1,+m[1]);return d<new Date(new Date().toDateString());}
+  m=t.match(/(\d{2})\.(\d{2})(?!\d)/);
+  if(m){var y=(pfx==='p')?2026:2026;var d2=new Date(y,+m[2]-1,+m[1]);return d2<new Date(new Date().toDateString())&&t.indexOf('грудень')<0;}
+  var mon={'січень':0,'лютий':1,'березень':2,'квітень':3,'травень':4,'червень':5,'липень':6,'серпень':7,'вересень':8,'жовтень':9,'листопад':10,'грудень':11};
+  for(var k in mon){if(t.indexOf(k)>=0){var d3=new Date(2026,mon[k],28);return d3<new Date(new Date().toDateString());}}
+  return false;
+}
+function termBadge(item,pfx){
+  if(isOverdue(item,pfx))return '<span class="badge b-dan">прострочено</span> <span class="badge b-mut">'+esc(item.date)+'</span>';
+  return '<span class="badge b-acc">'+esc(item.date||'—')+'</span>';
+}
+function statusCell(id){
+  var s=state.statuses[id]||'no';
+  var b='';
+  b+='<span class="badge '+(s==='done'?'b-ok':s==='prog'?'b-warn':'b-mut')+'">'+(s==='done'?'Виконано':s==='prog'?'В роботі':'Не розпочато')+'</span> ';
+  b+='<span class="setstatus no-print">';
+  b+='<button class="'+(s==='no'?'on-no':'')+'" title="Не розпочато" onclick="setStatus(\''+id+'\',\'no\')">•</button>';
+  b+='<button class="'+(s==='prog'?'on-prog':'')+'" title="В роботі" onclick="setStatus(\''+id+'\',\'prog\')">◐</button>';
+  b+='<button class="'+(s==='done'?'on-ok':'')+'" title="Виконано" onclick="setStatus(\''+id+'\',\'done\')">✓</button>';
+  b+='</span>';
+  return b;
+}
+function setStatus(id,s){state.statuses[id]=s;save();renderAll();}
+function resetStatuses(pfx){
+  Object.keys(state.statuses).forEach(function(k){if(k.indexOf(pfx+'-')===0)delete state.statuses[k];});
+  save();renderAll();
+}
+function matches(item,q){var s=(item.t+' '+(item.d||'')+' '+(item.r||'')).toLowerCase();return s.indexOf(q)>=0;}
+function renderPlan(){
+  var q=el('planSearch').value.trim().toLowerCase();
+  var f=el('planSeg').querySelector('.active').getAttribute('data-f');
+  var tb=el('planTable').querySelector('tbody');tb.innerHTML='';
+  PLAN.forEach(function(it){
+    var st=state.statuses['p-'+it.n]||'no';
+    if(q&&!matches(it,q))return;
+    if(f==='over'){if(!isOverdue(it,'p'))return;}else if(f!=='all'&&st!==f)return;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="num">'+it.n+'</td><td><b>'+esc(it.t)+'</b>'+(it.d?'<br><span style="color:var(--muted);font-size:.82rem">'+esc(it.d)+'</span>':'')+'</td>'
+      +'<td>'+termBadge(it,'p')+'</td><td>'+esc(it.r)+'</td><td>'+statusCell('p-'+it.n)+'</td>';
+    tb.appendChild(tr);
+  });
+  if(!tb.children.length)tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted)">Нічого не знайдено</td></tr>';
+}
+function renderMeasures(){
+  var q=el('measSearch').value.trim().toLowerCase();
+  var f=el('measSeg').querySelector('.active').getAttribute('data-f');
+  var w=el('measWrap');w.innerHTML='';
+  MEASURES.forEach(function(sec){
+    var vis=sec.items.filter(function(it){
+      var st=state.statuses['m-'+it.n]||'no';
+      if(q&&!matches(it,q))return false;
+      if(f==='over'){return isOverdue(it,'m');}
+      return f==='all'||st===f;
+    });
+    if(!vis.length)return;
+    var h=document.createElement('h3');h.textContent=sec.sec;w.appendChild(h);
+    var t=document.createElement('table');
+    t.innerHTML='<thead><tr><th>№</th><th>Захід</th><th>Термін</th><th>Статус</th></tr></thead><tbody></tbody>';
+    var tb=t.querySelector('tbody');
+    vis.forEach(function(it){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td class="num">'+it.n+'</td><td>'+esc(it.t)+'</td><td>'+termBadge(it,'m')+'</td><td>'+statusCell('m-'+it.n)+'</td>';
+      tb.appendChild(tr);
+    });
+    w.appendChild(t);
+  });
+  if(!w.children.length)w.innerHTML='<p style="color:var(--muted);text-align:center">Нічого не знайдено</p>';
+}
+function renderDash(){
+  var total=PLAN.length,d=0,pr=0,ov=0;
+  PLAN.forEach(function(it){var s=state.statuses['p-'+it.n]||'no';if(s==='done')d++;else if(s==='prog')pr++;else if(isOverdue(it,'p'))ov++;});
+  var stats=[
+    {c:'s-acc',n:total,l:'Усього заходів у плані 2026',p:100},
+    {c:'s-ok',n:d,l:'Виконано',p:Math.round(d/total*100)},
+    {c:'s-warn',n:pr,l:'В роботі',p:Math.round(pr/total*100)},
+    {c:'s-dan',n:ov,l:'Прострочено',p:Math.round(ov/total*100)}
+  ];
+  el('dashStats').innerHTML=stats.map(function(s){return '<div class="stat '+s.c+'"><div class="num">'+s.n+'</div><div class="lbl">'+s.l+'</div><div class="bar"><i style="width:'+s.p+'%"></i></div></div>';}).join('');
+  var upcoming=[];
+  var mon={'січень':0,'лютий':1,'березень':2,'квітень':3,'травень':4,'червень':5,'липень':6,'серпень':7,'вересень':8,'жовтень':9,'листопад':10,'грудень':11};
+  PLAN.forEach(function(it){
+    var t=(it.date||'').toLowerCase();
+    for(var k in mon){if(t.indexOf(k)>=0){upcoming.push({m:mon[k],n:it.n,t:it.t,d:it.date,s:state.statuses['p-'+it.n]||'no'});break;}}
+  });
+  upcoming.sort(function(a,b){return a.m-b.m;});
+  var now=new Date().getMonth();
+  var list=upcoming.filter(function(u){return u.s!=='done'&&u.m>=now;}).slice(0,6);
+  el('dashDeadlines').innerHTML=list.length?list.map(function(u){
+    return '<li><span><b>№ '+u.n+'</b> — '+esc(u.t)+'</span><span class="badge '+(u.s==='prog'?'b-warn':'b-acc')+'">'+esc(u.d)+'</span></li>';
+  }).join(''):'<li><span>Усі найближчі заходи виконано ✔</span></li>';
+  el('dashAlarm').innerHTML='<ul class="dl-list">'
+   +'<li><span>Оповістити працівників та здобувачів освіти</span><span class="badge b-acc">начальник штабу ЦЗ — Анікушин Р.С.</span></li>'
+   +'<li><span>Організувати рух до укриття за схемами евакуації</span><span class="badge b-acc">відповідальні за укриття</span></li>'
+   +'<li><span>Прийняти людей в укритті, вести облік</span><span class="badge b-acc">Мозгова Н.А.</span></li>'
+   +'<li><span>Доповісти керівництву та органам управління ЦЗ</span><span class="badge b-acc">директор — Амеліна М.</span></li>'
+   +'<li><span>За потреби — виклик екстрених служб: 101, 102, 103, 104, 112</span><span class="badge b-dan">телефони у розділі «Довідник ЦЗ»</span></li>'
+   +'</ul>';
+}
+function renderOrder(){
+  var v=function(k){return state.order[k]||'';};
+  el('orderForm').innerHTML=ORD_FIELDS.map(function(f){
+    return '<div><label>'+f.l+'</label><input data-k="'+f.k+'" value="'+esc(v(f.k)||f.def)+'"></div>';
+  }).join('');
+  el('orderForm').querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('input',function(){state.order[inp.getAttribute('data-k')]=inp.value;save();renderOrderDoc();});
+  });
+  renderOrderDoc();
+}
+function g(k,def){
+  var f=ORD_FIELDS.filter(function(x){return x.k===k;})[0];
+  var val=state.order[k];
+  if(val===undefined||val==='')val=f?f.def:'';
+  return val||def||'';
+}
+function renderOrderDoc(){
+  var h='';
+  h+='<div class="ocity">'+esc(g('city','Шостка'))+'</div>';
+  h+='<div class="ocity">'+esc(g('date','«____» __________ 20___ р.'))+(g('num')?' № '+esc(g('num')):'')+'</div>';
+  h+='<div class="otitle">НАКАЗ</div>';
+  h+='<div class="ocity">про організацію заходів цивільного захисту, пожежної безпеки,<br>утримання найпростішого укриття та розподіл обов\'язків працівників<br>у разі загрози або виникнення надзвичайної ситуації</div>';
+  h+='<p style="margin-top:14px">З метою забезпечення захисту працівників та здобувачів освіти, виконання вимог Кодексу цивільного захисту України, наказів МОН України № 974 від 15.08.2016 та № 1400 від 21.11.2016, розпорядження Сумської ОДА від 27.03.2026 № 197-ОД, наказу УОЗ Сумської ОДА від 07.04.2026 № 236-ОД <b>НАКАЗУЮ:</b></p>';
+  h+='<p>1. Загальне керівництво заходами цивільного захисту та пожежної безпеки в коледжі покласти на <span class="blank">'+esc(g('dir','директора Амеліну Марину'))+'</span>.</p>';
+  h+='<p>2. Відповідальним за цивільний захист, начальником штабу ЦЗ призначити <span class="blank">'+esc(g('cz','Анікушина Романа Сергійовича'))+'</span>.</p>';
+  h+='<p>3. Відповідальність за утримання найпростішого укриття, його зачистку та готовність до використання покласти на <span class="blank">'+esc(g('cz','Анікушина Романа Сергійовича'))+'</span> та <span class="blank">'+esc(g('shelter','Мозгову Н.А.'))+'</span>.</p>';
+  h+='<p>4. Затвердити План основних заходів з питань цивільного захисту на '+esc(g('year','2026'))+' рік (додається).</p>';
+  h+='<p>5. Працівникам коледжу ознайомитися з сигналами оповіщення ЦЗ та порядком дій за ними, пройти інструктаж з ЦЗ та пожежної безпеки.</p>';
+  h+='<p>6. Контроль за виконанням наказу залишаю за собою.</p>';
+  h+='<div class="sign-row"><span>'+esc(g('dirPost','Директор'))+' ______________ '+esc(g('dir','Амеліна М.'))+'</span>'
+   +'<span>Начальник штабу ЦЗ ______________ '+esc(g('cz','Анікушин Р.С.'))+'</span></div>';
+  el('orderDoc').innerHTML=h;
+}
+function resetOrder(){state.order={};save();renderOrder();}
+function switchTo(v){
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-v')===v);});
+  document.querySelectorAll('section.view').forEach(function(s){s.classList.toggle('active',s.id==='v-'+v);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function el(id){return document.getElementById(id);}
+function renderAll(){renderPlan();renderMeasures();renderDash();}
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)switchTo(b.getAttribute('data-v'));});
+['planSeg','measSeg'].forEach(function(id){
+  el(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    el(id).querySelectorAll('button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+    if(id==='planSeg')renderPlan();else renderMeasures();});
+});
+['planSearch','measSearch'].forEach(function(id){el(id).addEventListener('input',function(){if(id==='planSearch')renderPlan();else renderMeasures();});});
+renderOrder();renderAll();
+</script>
+</body>
+</html>
